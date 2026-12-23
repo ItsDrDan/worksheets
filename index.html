@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worksheet Maker: CHEM 3A</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f3faff;--ink:#263840;--muted:#52616b;--line:#c6d5e1;--accent:#2272b0;--accent-d:#1c659d;--soft:#e8f4fd;--coral:#a93c30;--coral-s:#ffece8}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,"Avenir Next",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:6px 16px;font-weight:700}
+button:hover{background:var(--soft)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.go{background:var(--accent-d);border-color:var(--accent-d);color:#fff}.go:hover{background:#164f7b}
+header.top{background:#fff;border-bottom:4px solid #e0675a;padding:18px 20px}header.top>div,main{max-width:1180px;margin:auto}
+h1{margin:0;font-size:30px;line-height:1.2}h2{font-size:20px;margin:0 0 6px}h3{font-size:17px;margin:14px 0 4px}p{margin:4px 0 10px}.mut{color:var(--muted)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{background:var(--coral-s);border-color:var(--coral);color:var(--coral)}
+main{display:grid;grid-template-columns:370px minmax(0,1fr);gap:22px;padding:20px;align-items:start}
+.pane{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.t{display:flex;gap:10px;align-items:center;min-height:40px;padding:2px 0;cursor:pointer}.t input{width:21px;height:21px;flex:none;accent-color:var(--accent-d)}
+.lnk{border:0;background:none;color:var(--accent-d);text-decoration:underline;padding:4px 8px;min-height:40px}
+.f{display:grid;gap:3px;margin:10px 0}.f>span{font-weight:700}.f input,.f select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;width:100%;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.msg{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#out{min-width:0}
+/* ---- paper ---- */
+.sheet{background:#fff;color:#000;border:1px solid var(--line);padding:38px 44px;margin-bottom:22px;font:17px/1.4 "Times New Roman",Times,serif;font-variant-numeric:lining-nums;overflow-wrap:anywhere}
+.hd{display:flex;justify-content:space-between;gap:20px;font-weight:700}.nm{display:flex;flex-wrap:wrap;gap:6px 24px;margin:16px 0 18px}.nm span{display:flex;flex:1 1 200px;align-items:flex-end;white-space:nowrap}.nm span:first-child{flex:2 1 300px}.nm i{flex:1;border-bottom:1.4px solid #000;margin-left:6px;height:1.1em}
+.note{font-size:.88em;font-style:italic;margin:0 0 14px}
+.q{margin:0 0 20px;break-inside:avoid;page-break-inside:avoid;position:relative}.pr>p:first-of-type,.pr>div:first-of-type:not([style]){display:inline}
+.pr p,.st p{margin:.25em 0}.sheet .pr *:not(svg):not(svg *),.sheet .st *:not(svg):not(svg *),.sheet .ch *:not(svg):not(svg *){color:inherit!important;background-color:transparent!important;border-color:#000!important;font-family:inherit!important}
+.show{font-style:italic;font-size:.88em}.an{margin-top:8px}.an i{display:inline-block;width:2.1in;border-bottom:1.4px solid #000}
+.ch{list-style:none;margin:8px 0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px}.ch.long{grid-template-columns:1fr}.ch li{display:flex;gap:8px}.ch li>b{flex:none}
+.w1{height:.85in}.w2{height:1.5in}.tight .w1{height:.45in}.tight .w2{height:.95in}.roomy .w1{height:1.35in}.roomy .w2{height:2.3in}
+.fg{margin:10px 0;text-align:center}.fg svg{max-width:100%;height:auto;vertical-align:middle}.fwrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.fwrap svg{max-width:1.45in}.flegend{display:flex;gap:16px;justify-content:center;font-size:.9em}.flegend span{white-space:nowrap}.flegend svg{margin-right:5px}
+.fg>.fsvg[aria-label*=scale]{max-height:2.5in;width:auto}.ftab{border-collapse:collapse;margin:0 auto}.ftab th,.ftab td{border:1px solid #000;padding:3px 12px;text-align:center}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25}.frac>span:first-child{border-bottom:1.3px solid #000;padding:0 4px}.frac>span:last-child{padding:0 4px}.paren{display:inline-flex;align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}kbd{border:1px solid #000;border-radius:3px;padding:0 4px;font-size:.88em}.dd-v{font-style:italic}.measure{font-weight:700}sup:not([style]),sub:not([style]){line-height:0}sub[style],sup[style]{line-height:1.05}.frac>.fs{display:none}.chain>sup{align-self:flex-start;margin-left:-5px;line-height:1.2}.frac>.de{padding-top:3px!important}.frac>.nu{padding-bottom:2px!important}.sheet span[aria-hidden]:has(>sup[style]){font-size:.74em!important;line-height:1!important}.qdata{display:block;margin:6px 0 6px 14px}.qd{display:flex;gap:10px}.qk{min-width:1.5in}.sheet u{text-decoration-thickness:2.5px;text-underline-offset:4px}
+.key .q{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #bbb}.key .st{font-size:.93em;margin-top:3px}.key.ins .tip,.key.ins .note-small,.key.ins .ti-tip{display:none}.tip,.ti-tip{margin-top:5px;font-size:.93em}
+.key.brief .qs{columns:2;column-gap:34px}.key.brief .q{border:0;margin:0 0 7px;padding:0}
+.tools{float:right;display:flex;gap:6px;margin:0 0 4px 10px;font-family:system-ui,sans-serif}.tools button{min-height:36px;padding:2px 12px;font-size:14px;border-radius:9px}
+.help{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-family:system-ui,sans-serif}.box{border-left:4px solid var(--accent);background:var(--soft);padding:8px 12px;margin-top:8px}
+.ref h2{font-size:1.05em;margin:12px 0 5px}.ref table{border-collapse:collapse;font-size:.88em}.ref td,.ref th{border:1px solid #888;padding:2px 8px;text-align:left}.cols{display:flex;gap:22px;flex-wrap:wrap}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:1px;font:600 11px/1.15 Arial,sans-serif;text-align:center}.pt div{border:1px solid #555;padding:2px 0;min-width:0}.pt small{display:block;font-weight:400;font-size:7.4px}.pt b{display:block;font-size:12px}.ptw{overflow-x:auto}.ptw .pt{min-width:600px}
+details.c{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}details.c[open]{border-color:var(--accent)}details.c>summary{cursor:pointer;padding:10px 12px;font-weight:700;min-height:44px;line-height:1.35}details.c>summary small{display:block;font-weight:600;color:var(--coral);font-size:14px}details.c>div{padding:0 12px 10px}.t small{color:var(--muted)}
+.eqn,.eq,.rxn,.equation-box,.reaction-equation,.qeq{display:block;margin:8px 0 8px 14px;font-weight:700}.sheet .eqn small,.sheet .rxn small{font-size:1em}.math{margin:3px 0 3px 14px}
+.fraction{margin:2px 0;display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25}.fraction .num{border-bottom:1.3px solid #000;padding:0 4px 1px}.fraction .den{padding:1px 4px 0}
+.ss{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.72em;line-height:1.05}.ss sup,.ss sub{font-size:1em;line-height:1.05;vertical-align:baseline}.ss.pre{text-align:right;margin-right:1px}.nw{white-space:nowrap}
+.mm-chart{border-collapse:collapse;margin:8px 0 8px 14px;font-size:.92em}.mm-chart th,.mm-chart td{border:1px solid #000;padding:2px 10px;text-align:left}.consts{margin:4px 0 4px 14px;font-size:.92em}
+.pr table{border-collapse:collapse;margin:8px 0 8px 14px;font-size:.94em}.pr table td,.pr table th{border:1px solid #000;padding:2px 10px;text-align:left}.pr table caption,.ftab caption{white-space:nowrap;text-align:left;font-weight:700;padding-bottom:3px}.st ol{margin:.2em 0;padding-left:1.7em}.pr svg{max-height:2.7in;max-width:100%;width:auto}.pr figure{margin:4px 0}
+.obs{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0 4px 14px;justify-content:flex-start}.ob{display:inline-flex;flex-direction:column;align-items:center;font-weight:400}.obx{display:inline-flex}.obx i{font-style:normal;border:1.4px solid #000;width:30px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:-1.4px;font:16px/1 "Times New Roman",serif}.key .obx i{width:26px;height:26px}
+.wide{border-bottom:1.4px solid #000;height:2em;margin-top:4px}.ans{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:12px}.ans i{display:inline-block;width:1.1in;border-bottom:1.4px solid #000;margin-left:5px}.mols{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center}.mol{display:inline-flex;flex-direction:column;align-items:center}
+.busy{padding:40px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:14px}h1{font-size:25px}.sheet{padding:20px 16px}}
+@media(max-width:520px){.ch{grid-template-columns:1fr}.key.brief .qs{columns:1}.tools{float:none;margin:0 0 6px}}
+@page{size:letter;margin:.65in .7in .7in;@bottom-right{content:"Page " counter(page);font:10pt "Times New Roman",serif}}
+@page va{@bottom-left{content:"Version A";font:10pt "Times New Roman",serif}}@page vb{@bottom-left{content:"Version B";font:10pt "Times New Roman",serif}}
+@page ky{@bottom-left{content:"Answer key";font:10pt "Times New Roman",serif}}@page rf{@bottom-left{content:"Reference page";font:10pt "Times New Roman",serif}@bottom-right{content:""}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}header.top,#set,.bar,.msg,.tools,.help,.box{display:none!important}main{display:block;padding:0;max-width:none}.sheet{border:0;padding:0;margin:0;font-size:12pt;break-after:page}.sheet:last-child{break-after:auto}
+ .sheet.va.duo{page:va}.sheet.vb{page:vb}.sheet.key{page:ky}.sheet.ref{page:rf}.ch{grid-template-columns:repeat(2,minmax(0,1fr))}.ch.long{grid-template-columns:1fr}.key.brief .qs{columns:2}.ptw{overflow:visible}.ptw .pt{min-width:0}
+ .sheet[hidden].pall{display:block!important}}
+</style></head><body>
+<header class="top"><div><h1>Worksheet Maker</h1><p class="mut" style="margin:4px 0 12px">CHEM 3A, all 14 chapters. Pick topics, then print a worksheet and its key.</p>
+<div class="seg" role="group" aria-label="Who is this for"><button data-role="ins">I'm an instructor</button><button data-role="stu">I'm a student</button></div></div></header>
+<main><form class="pane" id="set"></form><section id="out" aria-label="Your worksheet"></section></main>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),D=window.WS,by={},KEY='ddWorksheet';D.q=[];
+/* each chapter's questions are their own file, loaded the first time they are needed */
+const got={};window.WSadd=(c,l)=>{D.q.push(...l);l.forEach(q=>by[q.i]=q)};
+const load=cs=>Promise.all(cs.filter(c=>D.topics[c]).map(c=>got[c]=got[c]||new Promise((ok,no)=>{const s=document.createElement('script');s.src=`data/${c}.js`;s.onload=ok;s.onerror=()=>{delete got[c];s.remove();no(c)};document.head.append(s)})));
+const chs=ts=>[...new Set(ts.filter(t=>topicOf[t]).map(t=>topicOf[t].ch))];
+const topicOf={},ALL=[];for(const c in D.topics)D.topics[c].forEach(t=>{topicOf[t[0]]={ch:c,name:t[1],kinds:t[2],n:t[3]};ALL.push(t[0])});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={role:'ins',topics:D.topics['3A-1'].map(t=>t[0]),n:10,two:true,key:'steps',space:'normal',title:'Worksheet',term:'Spring 2027',ref:false},A=[],B=[],tab='A',msg='';
+try{const o=JSON.parse(localStorage[KEY]||'{}');for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k]}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch(e){}};
+const mix=a=>{a=a.slice();for(let i=a.length;i-->1;){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* one question of a kind; never a repeat, never the same element or prefix twice, different wording first. like = the version A question to match */
+function pick(kinds,sheet,other,like){const no=new Set([...sheet,...other]),sub=new Set(sheet.map(i=>by[i].s).filter(Boolean)),seen={};sheet.forEach(i=>seen[by[i].m]=(seen[by[i].m]||0)+1);
+ for(const k of kinds){let l=D.q.filter(q=>q.k===k&&!no.has(q.i)&&!(q.s&&sub.has(q.s)));if(!l.length)continue;
+  const sc=q=>like?(q.m===like.m?4:0)+(!!q.c===!!like.c?2:0)+(!!q.f===!!like.f?1:0):-(seen[q.m]||0),best=Math.max(...l.map(sc));l=l.filter(q=>sc(q)===best);return l[Math.floor(Math.random()*l.length)].i}return null}
+const pair=i=>pick([by[A[i]].k],B.filter((x,j)=>x&&j!==i),A,by[A[i]]);
+function make(){const ts=ALL.filter(t=>S.topics.includes(t));if(!ts.length){A=[];B=[];msg='Pick at least one topic first.';link();return}
+ const plan={},ks={};ts.forEach(t=>{plan[t]=0;ks[t]=mix(topicOf[t].kinds)});const room=t=>topicOf[t].n;
+ const order=mix(ts);let left=S.n,g=0;while(left>0&&g++<400)for(const t of order)if(left&&plan[t]<room(t)){plan[t]++;left--}
+ A=[];B=[];for(const t of ts)for(let j=0;j<plan[t];j++){const k=ks[t],r=k.map((_,x)=>k[(j+x)%k.length]),id=pick(r,A,[]);if(id)A.push(id)}
+ if(S.role==='ins'&&S.two)A.forEach((_,i)=>B.push(pair(i)||A[i]));
+ tab='A';note();link()}
+function note(){const r=B.filter((x,i)=>A.includes(x)).length;msg=A.length<S.n?`These topics only had ${A.length} different questions. Pick another topic to get more.`:r?`${r===1?'One question is':r+' questions are'} the same on both versions because the topic ran out. If it has answer choices, they are in a different order.`:''}
+const seedOf=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function order(q,v){let h=seedOf(q.i+v);const r=()=>((h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0)/4294967296),ix=q.c.map((_,i)=>i),t=q.c.map(c=>c.replace(/<[^>]*>/g,''));
+ if(t.every(x=>/^(I|II|III|IV|V)$/.test(x))){const R=['I','II','III','IV','V'];return ix.sort((a,b)=>R.indexOf(t[a])-R.indexOf(t[b]))}
+ if(t.every(x=>/^(Box|Target|Trial|Sample) /.test(x))){const R=['I','II','III','IV','V'],k=x=>{const w=x.split(' ')[1];return R.indexOf(w)<0?w:R.indexOf(w)};return ix.sort((a,b)=>k(t[a])<k(t[b])?-1:1)}
+ for(let i=ix.length;i-->1;){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}const last=ix.findIndex(i=>/^(There is no mistake|None of|All of)/i.test(t[i]));if(last>=0)ix.push(ix.splice(last,1)[0]);return ix}
+const plain=h=>h.replace(/<[^>]*>/g,''),LT='ABCDEFGHIJ';
+function choices(q,v){const o=order(q,v),long=Math.max(...q.c.map(c=>plain(c).length))>34;return `<ol class="ch${long?' long':''}">${o.map((c,i)=>`<li><b>${LT[i]})</b><span>${q.c[c]}</span></li>`).join('')}</ol>`}
+const answer=(q,v)=>q.c?`${LT[order(q,v).indexOf(q.a)]}) ${q.c[q.a]}`:q.a;
+const head=(v,k)=>`<div class="hd"><span>CHEM 3A: ${esc(S.title||'Worksheet')}${v&&B.length?` (ver. ${v})`:''}${k||''}</span><span>${esc(S.term)}</span></div>`;
+const dose=l=>l.some(i=>by[i].d)?'<p class="note">Dosage questions are math practice only. The orders and most drug names are made up.</p>':'';
+function sheet(l,v){const stu=S.role==='stu';return `<article class="sheet ${S.space} v${v.toLowerCase()}${B.length?' duo':''} first" data-v="${v}">${head(v)}${stu?'<br>':'<div class="nm"><span>Name:<i></i></span><span>Section:<i></i></span></div>'}${dose(l)}${l.map((id,i)=>{const q=by[id];
+ return `<section class="q">${stu?'':`<div class="tools"><button type="button" data-swap="${i}" aria-label="Swap question ${i+1}">Swap</button><button type="button" data-cut="${i}" aria-label="Remove question ${i+1}">Remove</button></div>`}<div class="pr"><b>Question #${i+1}:</b> ${q.p}</div>${q.f?`<div class="fg">${q.f}</div>`:''}${q.c?choices(q,v):''}${q.w?`<div class="show">Show your work.</div><div class="w${q.w}"></div>`:''}${q.c||q.none?'':q.wide?'<div class="wide"></div>':q.l?`<div class="ans">${q.l.map(z=>`<span>${z}: <i></i></span>`).join('')}</div>`:`<div class="an">Answer: <i></i> ${q.u||''}</div>`}${stu?`<div class="help">${q.h?`<button type="button" data-hint="${i}">Hint</button>`:''}<button type="button" data-ans="${i}">Show answer</button></div><div class="box" id="b${i}" hidden></div>`:''}</section>`}).join('')}</article>`}
+function key(l,v){return `<article class="sheet key ${S.role} ${S.key==='brief'&&S.role==='ins'?'brief':''} first" data-v="K">${head(v,', answer key')}<br><div class="qs">${l.map((id,i)=>{const q=by[id];return `<section class="q"><div class="pr"><b>#${i+1}: ${answer(q,v)}</b></div>${S.key==='brief'&&S.role==='ins'?'':`<div class="st">${q.x}</div>`}</section>`}).join('')}</div></article>`}
+function ref(){const has=t=>[...A,...B].some(i=>by[i].t===t),pos=z=>{if(z===1)return[1,1];if(z===2)return[1,18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=71)return[8,z-54];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=103)return[9,z-86];return[7,z-100]};
+ const pre=[['tera','T','12'],['giga','G','9'],['mega','M','6'],['kilo','k','3'],['hecto','h','2'],['deca','da','1'],['deci','d','−1'],['centi','c','−2'],['milli','m','−3'],['micro','µ','−6'],['nano','n','−9'],['pico','p','−12'],['femto','f','−15']];
+ return `<article class="sheet ref" data-v="A B">${head('',', reference page')}<div class="cols"><div><h2>Conversions</h2><table>${[['1 in','2.54 cm (exact)'],['1 mi','1.6093 km'],['1 lb','453.59 g'],['1 kg','2.2046 lb'],['1 gal','3.785 L'],['1 cm³','1 mL (exact)'],['K','°C + 273.15'],['°F','1.8 × °C + 32']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>${has('prefix')?'':`<div><h2>Metric prefixes</h2><table>${pre.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>10<sup>${r[2]}</sup></td></tr>`).join('')}</table></div>`}${[...A,...B].some(i=>+topicOf[by[i].t].ch.slice(3)>2)?`<div><h2>Constants</h2><table>${[['Avogadro’s number','6.022 × 10<sup>23</sup> per mol'],['Speed of light, <i>c</i>','3.00 × 10<sup>8</sup> m/s'],['Planck’s constant, <i>h</i>','6.626 × 10<sup>−34</sup> J·s'],['1 cal','4.184 J (exact)'],['Water, specific heat','4.184 J/(g·°C)'],['1 atm','760 mmHg = 101.325 kPa'],['Gas constant, <i>R</i>','0.08206 L·atm/(mol·K)'],['Gas at STP','22.4 L/mol'],['<i>K</i><sub>w</sub> at 25 °C','1.0 × 10<sup>−14</sup>']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>`:''}</div>${has('names')?'':`<h2>Periodic table</h2><div class="ptw" tabindex="0" role="region" aria-label="Periodic table"><div class="pt">${D.el.map(e=>{const [r,c]=pos(e[0]);return `<div style="grid-row:${r};grid-column:${c}"><small>${e[0]}</small><b>${e[1]}</b><small>${e[2]==null?'':e[2]}</small></div>`}).join('')}</div></div>`}</article>`}
+let open=null;
+function tally(){document.querySelectorAll('details.c').forEach(d=>{const n=d.querySelectorAll(':checked').length;d.querySelector('small').textContent=n?`${n} topic${n>1?'s':''} picked`:''})}
+function form(){const ins=S.role==='ins',was=[...document.querySelectorAll('details.c')];open=was.length&&open?new Set(was.filter(d=>d.open).map(d=>d.dataset.c)):new Set(chs(S.topics));document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===S.role));
+ $('#set').innerHTML=`<h2>1. Pick topics</h2><p class="mut" style="margin:0 0 6px;font-size:15px">Open a chapter to see its topics.</p>${Object.keys(D.topics).map(c=>`<details class="c" data-c="${c}"${open.has(c)?' open':''}><summary>${D.chapters[c]}<small></small></summary><div role="group" aria-label="${D.chapters[c]}"><button type="button" class="lnk" data-all="${c}" style="margin-left:-8px">Select all</button><button type="button" class="lnk" data-none="${c}">Clear</button>${D.topics[c].map(t=>`<label class="t"><input type="checkbox" name="t" value="${t[0]}"${S.topics.includes(t[0])?' checked':''}><span>${t[1]} <small>(${t[3]})</small></span></label>`).join('')}</div></details>`).join('')}<button type="button" class="lnk" data-zero style="margin-left:-8px">Clear all chapters</button>
+ <h2 style="margin-top:18px">2. Set it up</h2><div class="two"><label class="f"><span>Questions</span><input type="number" name="n" min="1" max="40" value="${S.n}"></label><label class="f"><span>Work space</span><select name="space">${[['tight','Small'],['normal','Medium'],['roomy','Large']].map(o=>`<option value="${o[0]}"${S.space===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label></div>
+ ${ins?`<label class="f"><span>Title</span><input name="title" maxlength="60" value="${esc(S.title)}"></label><label class="f"><span>Term</span><input name="term" maxlength="30" value="${esc(S.term)}"></label><label class="f"><span>Answer key</span><select name="key"><option value="steps"${S.key==='steps'?' selected':''}>Answers with the steps</option><option value="brief"${S.key==='brief'?' selected':''}>Answers only</option></select></label><label class="t"><input type="checkbox" name="two"${S.two?' checked':''}><span>Make versions A and B</span></label>`:''}<label class="t"><input type="checkbox" name="ref"${S.ref?' checked':''}><span>Add a reference page</span></label>
+ <button class="go" style="width:100%;margin-top:12px">${A.length?'Make a new one':'Make my worksheet'}</button>${ins?'<p class="mut" style="margin:12px 0 0;font-size:15px">Students can see these questions too, on this page and in the study games. Use them for practice or a first draft, not as a finished Skill Check.</p>':''}`;tally()}
+function draw(){const ins=S.role==='ins',tabs=ins?[['A',B.length?'Version A':'Worksheet'],...(B.length?[['B','Version B']]:[]),['K','Answer key']]:[['A','Worksheet'],['K','Answers']];
+ if(!A.length){$('#out').innerHTML=`<div class="busy" role="status">${msg||'Your worksheet will show up here.'}</div>`;return}
+ $('#out').innerHTML=`<div class="bar"><div class="seg" role="group" aria-label="Show">${tabs.map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${tab===t[0]}">${t[1]}</button>`).join('')}</div><button type="button" class="go" data-print="one">Print this</button><button type="button" data-print="all">Print everything</button><button type="button" data-link>Copy link</button></div>${msg?`<p class="msg" role="status">${msg}</p>`:''}${sheet(A,'A')}${ins&&B.length?sheet(B,'B'):''}${S.ref?ref():''}${key(A,'A')}${ins&&B.length?key(B,'B'):''}`;show()}
+function show(){document.querySelectorAll('.sheet').forEach(s=>s.hidden=!s.dataset.v.split(' ').includes(tab));document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))}
+function link(){const p=new URLSearchParams({view:S.role,ch:chs(A.map(i=>by[i].t)).map(c=>c.slice(3)).join('.'),a:A.join('.')});if(B.length)p.set('b',B.join('.'));if(S.role==='ins'){p.set('title',S.title);p.set('term',S.term)}history.replaceState(null,'',A.length?'#'+p:location.pathname+location.search)}
+function read(){const f=$('#set').elements;S.topics=[...$('#set').querySelectorAll('[name=t]:checked')].map(x=>x.value);S.n=Math.min(40,Math.max(1,Math.round(+f.n.value)||10));S.space=f.space.value;S.ref=f.ref.checked;if(S.role==='ins'){S.title=f.title.value.trim();S.term=f.term.value.trim();S.key=f.key.value;S.two=f.two.checked}save()}
+function printIt(all){document.querySelectorAll('.sheet').forEach(x=>x.classList.toggle('pall',all));let st=$('#pn');if(!st){st=document.createElement('style');st.id='pn';document.head.append(st)}/* page numbers cannot restart, so leave them off when several papers print together */
+ st.textContent=all?'@page{@bottom-right{content:""}}':'';const t=document.title;document.title=`CHEM 3A ${S.title||'Worksheet'}${all?'':tab==='K'?' key':B.length?' ver '+tab:''}`;window.print();document.title=t}
+$('#set').addEventListener('submit',e=>{e.preventDefault();read();go(()=>{make();form();draw();const o=$('[data-tab]')||$('#set .go');o.focus({preventScroll:true});$('#out').scrollIntoView()})});
+function go(f,cs){const w=cs||chs(S.topics);load(w).then(f,c=>{A=[];B=[];msg=`${D.chapters[c]||'That chapter'} did not load. Check your connection, then try again.`;draw()})}
+$('#set').addEventListener('change',e=>{const two=S.two;read();tally();if(!A.length)return;if(['space','title','term','key','ref','two'].includes(e.target.name)){if(S.role==='ins'&&S.two!==two){B=[];if(S.two)A.forEach((_,i)=>B.push(pair(i)||A[i]));if(tab==='B')tab='A';note()}link();draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.role){if(d.role===S.role)return;S.role=d.role;save();A=[];B=[];msg='';tab='A';link();form();draw()}
+ else if(d.all||d.none){document.querySelectorAll('[name=t]').forEach(x=>{if(topicOf[x.value].ch===(d.all||d.none))x.checked=!!d.all});read();tally()}
+ else if('zero'in d){document.querySelectorAll('[name=t]').forEach(x=>x.checked=false);read();tally()}
+ else if(d.tab){tab=d.tab;show()}
+ else if(d.print)printIt(d.print==='all');
+ else if('link'in d){link();const ok=()=>{b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link',1800)};if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(ok,()=>prompt('Copy this link:',location.href));else prompt('Copy this link:',location.href)}
+ else if(d.swap){const i=+d.swap,y=scrollY,on=tab;let n;if(on==='B'){n=pick([by[B[i]].k,...topicOf[by[B[i]].t].kinds],B,A,by[A[i]]);if(n)B[i]=n}
+  else{n=pick(mix(topicOf[by[A[i]].t].kinds),A,B);if(n){A[i]=n;if(B.length)B[i]=pair(i)||A[i]}}
+  note();if(!n)msg='No other question is left in this topic.';link();draw();scrollTo(0,y);const f=[...document.querySelectorAll(`[data-swap="${i}"]`)].find(x=>x.offsetParent);if(f)f.focus({preventScroll:true})}
+ else if(d.cut){const i=+d.cut,y=scrollY;A.splice(i,1);if(B.length)B.splice(i,1);S.n=Math.max(1,A.length);save();msg='';link();form();draw();scrollTo(0,y)}
+ else if(d.hint||d.ans){const i=+(d.hint||d.ans),q=by[A[i]],x=$('#b'+i),k=d.hint?'h':'a';if(!x.hidden&&x.dataset.k===k){x.hidden=true;return}x.dataset.k=k;x.hidden=false;x.innerHTML=k==='h'?q.h:`<b>${answer(q,'A')}</b><div class="st">${q.x}</div>`}});
+S.topics=S.topics.filter(t=>topicOf[t]);
+{const p=new URLSearchParams(location.hash.slice(1)),g=k=>(p.get(k)||'').split('.').filter(i=>by[i]);if(p.get('view')==='stu'||p.get('view')==='ins')S.role=p.get('view');
+ if(p.get('a')){$('#out').innerHTML='<div class="busy" role="status">Opening your worksheet…</div>';go(()=>{A=g('a');if(A.length){const b=g('b');if(S.role==='ins'&&b.length===A.length)B=b;S.two=!!B.length;S.n=A.length;if(p.has('title'))S.title=p.get('title').slice(0,60);if(p.has('term'))S.term=p.get('term').slice(0,30);S.topics=[...new Set(A.map(i=>by[i].t))];open=null}form();draw()},(p.get('ch')||'').split('.').map(c=>'3A-'+c))}
+ else{form();draw()}}
+</script></body></html>
