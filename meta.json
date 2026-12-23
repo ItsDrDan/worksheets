@@ -1,13 +1,16 @@
 {
-  "title": "Worksheet Maker (CHEM 3A)",
+  "title": "Worksheet Maker (CHEM 3A and CHEM 1A)",
   "author": "Dr. Dan (ItsDrDan)",
-  "course": "CHEM 3A",
-  "description": "Makes printable worksheets from the question bank: pick topics and a number of questions, get versions A and B, work space and an answer key. Students can make practice worksheets with hints and answers. Covers all 14 CHEM 3A chapters.",
+  "course": "CHEM 3A, CHEM 1A",
+  "description": "Makes printable worksheets from the question bank: pick CHEM 3A or CHEM 1A, topics and a number of questions, get versions A and B, work space and an answer key. Students can make practice worksheets with hints and answers. Covers all 14 CHEM 3A chapters and CHEM 1A Chapters 1 to 11.",
   "status": "working",
   "display": false,
   "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
   "provides": [
     {"what": "Worksheet maker: matched A/B versions, printable key, print CSS with page footers", "where": "index.html", "use": "Add chapters by adding topics in tools/build-data.js, then run node tools/build-data.js"},
-    {"what": "Topic sorting of the CHEM 3A Final Boss questions for all 14 chapters", "where": "tools/exam-topics.json", "use": "Finer topics than the finalexam.3a.* skills"}
+    {"what": "Topic sorting of the CHEM 3A Final Boss questions for all 14 chapters", "where": "tools/exam-topics.json", "use": "Finer topics than the finalexam.3a.* skills"},
+    {"what": "Topic sorting of the 958 CHEM 1A Final Boss questions into 11 chapters", "where": "tools/exam-topics-1a.json", "use": "Question id to topic; topics are in tools/topics-1a.js"},
+    {"what": "CHEM 1A topic list with the question bank skills behind each topic", "where": "tools/topics-1a.js", "use": "Reuse for any CHEM 1A chapter set"},
+    {"what": "Pictures and data tables that quantum bank questions refer to but the bank does not hold", "where": "tools/quantum-figs.js", "use": "Run it to read them from the quantumchemistry game"}
   ]
 }
