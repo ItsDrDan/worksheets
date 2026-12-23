@@ -20,12 +20,10 @@ function gray(o){
  if(o.f){o.f=o.f.replace(/(stroke="hsl\([\d.]+ 90%) 50%/g,'$1 78%');
   // two kinds of + or - in one box: make the second kind white
   const key=[...o.f.matchAll(/fill="(#\w+)"[^>]*\/><text[^>]*>([+−])<\/text>/g)],by={};key.forEach(m=>(by[m[2]]=by[m[2]]||new Set()).add(m[1]));
-  if(/\bneut:exam|\bnet:exam/.test(o.k))for(const s in by)[...by[s]].slice(1).forEach(c=>{o.f=o.f.split(`fill="${c}"`).join('fill="#fff"')});
-  if(o.i==='3439fcc6'){const c=o.f.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="[^"]+"[^>]*\/><text[^>]*>C</),X=+c[1],Y=+c[2],dx=105-X,dy=152-Y;
-   o.f=o.f.replace(/<circle cx="([\d.]+)" cy="([\d.]+)"([^>]*\/>)<text x="([\d.]+)" y="([\d.]+)"([^>]*)>([OC])</g,(m,a,b,r,x,y,s,l,at,all)=>at>all.indexOf('</svg>')||Math.hypot(a-X,b-Y)>17?m:`<circle cx="${(+a+dx).toFixed(1)}" cy="${(+b+dy).toFixed(1)}"${r}<text x="${(+x+dx).toFixed(1)}" y="${(+y+dy).toFixed(1)}"${s}>${l}<`)}}
+  if(/\bneut:exam|\bnet:exam/.test(o.k))for(const s in by)[...by[s]].slice(1).forEach(c=>{o.f=o.f.split(`fill="${c}"`).join('fill="#fff"')});}
  if(/Phase diagram of water/.test(o.p))o.p=o.p.replace(/<text[^>]*>(?:<tspan[^>]*>)?(?:SUPER-?|CRITICAL)[\s\S]*?<\/text>/g,'');
 }
-const box=vm.createContext({});vm.runInContext(['FS','svgSub','svgT','PCOL','niceTicks','seedRand','fTable','fPlot','molParticle','fParticles','fScale','fTargets','fPtGrid','fOrbitals','fSpectrum','esc','rxLab','MOLU','molSVG','skelSVG','attrEsc','molDesc','arrowDesc'].map(grab).join('\n').replace(/^const /gm,'var ')+'\nvar draw=f=>({table:fTable,plot:fPlot,particles:fParticles,cylinder:fScale,buret:fScale,ruler:fScale,balance:fScale,targets:fTargets,ptgrid:fPtGrid,orbitals:fOrbitals,spectrum:fSpectrum,eq:f=>`<div class="eqn">${f.text}</div>`})[f.type](f);',box);
+const box=vm.createContext({});vm.runInContext(['FS','svgSub','svgT','PCOL','niceTicks','seedRand','fTable','fPlot','molParticle','boxPlace','fParticles','fScale','fTargets','fPtGrid','fOrbitals','fSpectrum','esc','rxLab','MOLU','molSVG','skelSVG','attrEsc','molDesc','arrowDesc'].map(grab).join('\n').replace(/^const /gm,'var ')+'\nvar draw=f=>({table:fTable,plot:fPlot,particles:fParticles,cylinder:fScale,buret:fScale,ruler:fScale,balance:fScale,targets:fTargets,ptgrid:fPtGrid,orbitals:fOrbitals,spectrum:fSpectrum,eq:f=>`<div class="eqn">${f.text}</div>`})[f.type](f);',box);
 const L={'#3b82b4':'B','#e0675a':'R'};
 const tint=c=>/^#[0-9a-f]{6}$/i.test(c)?'#'+[1,3,5].map(i=>Math.round(255-(255-parseInt(c.slice(i,i+2),16))*.5).toString(16).padStart(2,'0')).join(''):c;
 const fig=f=>{f=JSON.parse(JSON.stringify(f));if(f.key)for(const k in f.key)if(!f.key[k].q){if(f.key[k].n)f.key[k].q=k.length<3?k:'';else f.key[k].q=L[f.key[k].c]||''}
